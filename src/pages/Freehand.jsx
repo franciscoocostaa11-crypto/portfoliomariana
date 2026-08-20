@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import '../App.css';
 import './Freehand.css';
+import Footer from '../components/Footer';
 
 function Freehand() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,6 +30,7 @@ function Freehand() {
           <Link to="/photography">PHOTOGRAPHY</Link>
         </nav>
       </div>
+      <Footer />
     </div>
   );
 }

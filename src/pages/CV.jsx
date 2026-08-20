@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import '../App.css';
 import './CV.css';
+import Footer from '../components/Footer';
 
 function CV() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -51,6 +52,7 @@ function CV() {
           className="cv-img" 
         />
       </div>
+      <Footer />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import '../App.css';
 import './Photography.css';
+import Footer from '../components/Footer';
 
 function Photography() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -42,11 +43,14 @@ function Photography() {
       <div className="photography-container">
         <div className="photography-squares">
           <div className="photo-square"></div>
-          <div className="photo-square"></div>
+          <Link to="/photography1" className="photo-square">
+            <img src="/joias2.png" alt="Joias" className="photo-square-img" />
+          </Link>
           <div className="photo-square"></div>
           <div className="photo-square"></div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

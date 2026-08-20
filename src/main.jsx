@@ -6,6 +6,7 @@ import App from './App.jsx'
 import CV from './pages/CV.jsx'
 import Designs from './pages/Designs.jsx'
 import Photography from './pages/Photography.jsx'
+import Photography1 from './pages/Photography1.jsx'
 import Freehand from './pages/Freehand.jsx'
 import Design1 from './pages/Design1.jsx'
 import Design2 from './pages/Design2.jsx'
@@ -24,6 +25,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/design3" element={<Design3 />} />
         <Route path="/design4" element={<Design4 />} />
         <Route path="/photography" element={<Photography />} />
+        <Route path="/photography1" element={<Photography1 />} />
         <Route path="/freehand" element={<Freehand />} />
       </Routes>
     </BrowserRouter>
