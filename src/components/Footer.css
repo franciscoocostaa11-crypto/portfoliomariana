@@ -19,13 +19,13 @@
   background: transparent;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   padding: 0.6rem var(--page-gutter);
 }
 
 .footer-copy {
+  margin-inline-start: auto;
   font-family: serif;
   font-size: 0.7rem;
   color: #b0697e;
