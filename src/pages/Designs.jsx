@@ -7,8 +7,6 @@ import Footer from '../components/Footer';
 function Designs() {
   const [lang, setLang] = useState('EN');
 
-  const heroTitles = { EN: 'My Design Work', PT: 'O Meu Trabalho' };
-
   const descriptions = {
     EN: "Here you'll find a curated selection of branding and visual design projects. Click on each piece to view the complete work. Laptops lead to live websites I designed to bring those identities to life.",
     PT: "Aqui encontrarás uma seleção de projetos de branding e design visual. Clica em cada peça para explorar o projeto completo. Os portáteis redirecionam para websites que desenvolvi para dar vida a essas identidades.",
@@ -31,24 +29,24 @@ function Designs() {
 
   return (
     <div className="app app-silverclouds designs-scrollable page-transition">
-      <div className="content">
+      <header className="content">
         <h1 className="title">Designs</h1>
-        <nav className="nav-links">
+        <nav className="nav-links" aria-label="Portfolio">
           <Link to="/">HOME</Link>
           <Link to="/cv">CV</Link>
           <Link to="/photography">PHOTOGRAPHY</Link>
           <Link to="/freehand">FREEHAND</Link>
         </nav>
-      </div>
+      </header>
 
-      <div className="gallery-container">
+      <main className="gallery-container">
 
         <section className="designs-section designs-hero-logos">
           <p className="designs-intro">{descriptions[lang]}</p>
           <div className="designs-description-lang">
-            <button className={`lang-btn${lang === 'EN' ? ' active' : ''}`} onClick={() => setLang('EN')}>EN</button>
+            <button type="button" className={`lang-btn${lang === 'EN' ? ' active' : ''}`} aria-pressed={lang === 'EN'} onClick={() => setLang('EN')}>EN</button>
             <span className="lang-divider">|</span>
-            <button className={`lang-btn${lang === 'PT' ? ' active' : ''}`} onClick={() => setLang('PT')}>PT</button>
+            <button type="button" className={`lang-btn${lang === 'PT' ? ' active' : ''}`} aria-pressed={lang === 'PT'} onClick={() => setLang('PT')}>PT</button>
           </div>
           <h2 className="section-title">Logos</h2>
           <div className="logos-grid">
@@ -81,7 +79,7 @@ function Designs() {
             ))}
           </div>
         </section>
-      </div>
+      </main>
       <Footer />
     </div>
   );

@@ -21,25 +21,28 @@
   background-color: #D4526E;
 }
 
-#root {
-  width: 100%;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
-}
-
 .app {
-  width: 100%;
-  height: 100%;
+  --page-gutter: clamp(1rem, 3.4vw, 3rem);
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   position: relative;
+  isolation: isolate;
 }
 
+.app-home .content {
+  width: 100%;
+  margin-block: auto;
+  padding: clamp(2rem, 5vw, 4rem) var(--page-gutter);
+}
 
+.app-home .site-footer {
+  margin-top: 0;
+}
 
-.app::before {
+.app-home::before {
   content: '';
   position: absolute;
   top: 0;
@@ -53,7 +56,8 @@
   z-index: -2;
 }
 
-.app::after {
+.app-home::after,
+.app-silverclouds::after {
   content: '';
   position: absolute;
   top: 0;
@@ -62,6 +66,7 @@
   height: 100%;
   background-color: rgba(242, 209, 214, 0.5);
   z-index: -1;
+  pointer-events: none;
 }
 
 .content {
@@ -71,43 +76,56 @@
 
 .title {
   font-family: serif;
-  font-size: 6rem;
+  font-size: clamp(2.5rem, 8.5vw, 6rem);
   font-weight: 300;
+  max-width: 100%;
   margin: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
   letter-spacing: 0.05em;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  overflow-wrap: anywhere;
 }
 
 .subtitle {
   font-family: 'Just Me Again Down Here', cursive;
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 300;
   margin: 0;
-  margin-bottom: 3rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
   line-height: 1.6;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .nav-links {
   display: flex;
-  gap: 3rem;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.75rem, 3.4vw, 3rem);
   justify-content: center;
+  max-width: 100%;
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: serif;
   color: black;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: clamp(0.875rem, 2.1vw, 1rem);
   letter-spacing: 0.2em;
   font-weight: 400;
   transition: opacity 0.3s;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  overflow-wrap: anywhere;
 }
 
 .nav-links a:hover {
   opacity: 0.7;
+}
+
+.app :is(a, button):focus-visible {
+  outline: 2px solid #D4526E;
+  outline-offset: 3px;
 }
 
 .pdf-container {
@@ -134,11 +152,6 @@
   animation: fadeIn 0.3s ease-in-out;
 }
 
-.app-silverclouds {
-  position: relative;
-  background-image: none;
-}
-
 .app-silverclouds::before {
   content: '';
   position: fixed;
@@ -151,7 +164,75 @@
   background-position: center;
   background-repeat: no-repeat;
   opacity: 0.3;
-  z-index: -1;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.app-silverclouds::after {
+  position: fixed;
+}
+
+.app-silverclouds .content {
+  position: relative;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2rem) var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  background-color: rgba(242, 209, 214, 0.5);
+}
+
+.app-silverclouds .title {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  color: #D4526E;
+}
+
+.detail-gallery {
+  width: 40%;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.detail-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+@media (min-width: 75rem) and (min-height: 42rem) {
+  .app-silverclouds .content {
+    position: sticky;
+    top: 0;
+  }
+
+  .app-silverclouds main :is(a, button) {
+    scroll-margin-block: 18rem 5rem;
+  }
+}
+
+@media (max-width: 74.99rem) {
+  .detail-gallery {
+    width: min(100%, 46rem);
+  }
+}
+
+@media (any-pointer: coarse), (max-width: 48rem) {
+  .nav-links a {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.25rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .nav-links:not(.detail-nav) {
+    display: grid;
+    width: min(100%, 24rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .logo {
