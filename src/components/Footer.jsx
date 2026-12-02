@@ -9,7 +9,6 @@ function Footer() {
         </svg>
       </div>
       <div className="footer-content">
-        <span className="footer-copy">© 2026 Mariana Oliveira</span>
         <div className="footer-socials">
           <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -31,6 +30,7 @@ function Footer() {
             </svg>
           </a>
         </div>
+        <span className="footer-copy">© 2026 Mariana Oliveira</span>
       </div>
     </footer>
   );
