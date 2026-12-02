@@ -1,9 +1,6 @@
 .site-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
   width: 100%;
-  z-index: 100;
+  margin-top: auto;
 }
 
 .footer-wave {
@@ -23,7 +20,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.6rem 3rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem var(--page-gutter);
 }
 
 .footer-copy {
@@ -62,4 +61,25 @@
 .footer-social-btn:hover {
   background-color: #D4526E;
   color: #fff;
+}
+
+@media (min-width: 75rem) and (min-height: 42rem) {
+  .site-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .footer-content > * {
+    pointer-events: auto;
+  }
+}
+
+@media (any-pointer: coarse), (max-width: 48rem) {
+  .footer-social-btn {
+    width: 44px;
+    height: 44px;
+  }
 }

@@ -12,10 +12,12 @@ import Design1 from './pages/Design1.jsx'
 import Design2 from './pages/Design2.jsx'
 import Design3 from './pages/Design3.jsx'
 import Design4 from './pages/Design4.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/cv" element={<CV />} />
